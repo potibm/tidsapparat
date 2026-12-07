@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { parse, stringify } from "query-string";
+import { parse, stringify } from "@marmelab/query-string";
 import {
   StoreContextProvider,
   TestMemoryRouter,
@@ -9,12 +9,10 @@ import {
 } from "react-admin";
 
 // react-admin reads and writes the whole list state (page, perPage, sort,
-// order, filter) through query-string, which is CommonJS and does
-// `require('decode-uri-component')`. Pinning decode-uri-component to an
-// ESM-only release (>=0.5.0) turns that require into a namespace object, so
-// `parse` throws `TypeError: decodeComponent is not a function` on every list
-// render and pagination breaks. Do not add a decode-uri-component override to
-// package.json to silence GHSA-vcc3-ghjq-m6fr; these tests cover that.
+// order, filter) through @marmelab/query-string, its bundled fork of
+// query-string. These tests pin the parse/stringify contract the list views
+// rely on, so an upstream change that breaks list serialisation fails here
+// before it reaches the UI.
 describe("query-string integration", () => {
   it("exposes callable parse and stringify", () => {
     expect(typeof parse).toBe("function");

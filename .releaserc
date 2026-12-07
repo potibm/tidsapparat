@@ -1,28 +1,30 @@
 {
   "branches": ["main"],
   "tagFormat": "${version}",
-  "plugins": [
+  "plugins":
     [
-      "@semantic-release/commit-analyzer",
-      {
-        "preset": "angular",
-        "releaseRules": [
-          { "type": "feat", "release": "minor" },
-          { "type": "fix", "release": "patch" },
-          { "type": "perf", "release": "patch" },
-          { "type": "refactor", "release": "patch" },
-          { "type": "revert", "release": "patch" }
-        ]
-      }
+      [
+        "@semantic-release/commit-analyzer",
+        {
+          "preset": "angular",
+          "releaseRules":
+            [
+              { "type": "feat", "release": "minor" },
+              { "type": "fix", "release": "patch" },
+              { "type": "perf", "release": "patch" },
+              { "type": "refactor", "release": "patch" },
+              { "type": "revert", "release": "patch" },
+            ],
+        },
+      ],
+      "@semantic-release/release-notes-generator",
+      [
+        "@semantic-release/github",
+        {
+          "successComment": false,
+          "failCommentCondition": "false",
+          "failTitle": false,
+        },
+      ],
     ],
-    "@semantic-release/release-notes-generator",
-    [
-      "@semantic-release/github",
-      {
-        "successComment": false,
-        "failCommentCondition": "false",
-        "failTitle": false
-      }
-    ]
-  ]
 }

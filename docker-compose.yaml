@@ -3,7 +3,7 @@ services:
   # Traefik Reverse Proxy
   # --------------------------------------------------------
   traefik:
-    image: traefik:v3.7
+    image: traefik:v3.8
     command:
       - "--api.insecure=true"
       - "--providers.docker=true"
@@ -28,7 +28,7 @@ services:
   # Identity
   # --------------------------------------------------------
   dex:
-    image: ghcr.io/dexidp/dex:v2.38.0
+    image: ghcr.io/dexidp/dex:v2.46.1
     volumes:
       - ./infra/dex-config.yaml:/etc/dex/config.docker.yaml
     labels:
@@ -101,7 +101,7 @@ services:
       - "traefik.http.services.redis-tids.loadbalancer.server.port=5540"
 
   garage:
-    image: dxflrs/garage:v2.4.1
+    image: dxflrs/garage:v2.6.0
     container_name: tidsapparat_garage
     ports:
       - "3250:3900" # S3 API (Needed for Go backend on host)
