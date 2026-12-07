@@ -82,7 +82,7 @@ jobs:
           IMAGE=${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
           OUT=$(docker buildx imagetools inspect "$IMAGE")
           echo "$OUT"
-          DIGEST=$(echo "$OUT" | grep -E '^Digest:' | awk '{print $2}')
+          DIGEST=$(docker buildx imagetools inspect "$IMAGE" | awk '/Digest/ {print $2; exit}')
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
       - name: Generate SBOM with Anchore
