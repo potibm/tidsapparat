@@ -55,7 +55,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@core": path.resolve(__dirname, "./src/core"),
-      "@splash": path.resolve(__dirname, "./src/apps/splash"),
       "@admin": path.resolve(__dirname, "./src/apps/admin"),
     },
   },

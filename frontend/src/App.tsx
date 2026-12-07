@@ -5,11 +5,7 @@ function App() {
   return (
     <div className="App">
       <Sentry.ErrorBoundary
-        fallback={
-          <p>
-            A serious error has occurred. Please restart the beamer application.
-          </p>
-        }
+        fallback={<p>A serious error has occurred. Please reload the page.</p>}
       >
         <AdminApp />
       </Sentry.ErrorBoundary>
