@@ -11,13 +11,10 @@ Compact cheat-sheet for OpenCode. Omit anything an agent could guess from filena
 - **Infra**: `docker-compose.yaml` (OpenObserve + OTel collector)
 - **Root `go.work`**: points only to `./backend`. Run Go commands from `backend/`.
 
-Frontend apps (three SPAs routed by React Router):
+Frontend: a single React Admin SPA (`src/apps/admin`), mounted directly from `App.tsx`.
+There is no public/splash or beamer view; read-only consumers use the exporters (iCal, JSCalendar) or the Redis sync.
 
-- `/` → Splash page
-- `/admin/*` → React Admin dashboard
-- `/beamer/:id?` → Bigscreen slideshow viewer
-
-Path aliases (vite + tsconfig): `@core`, `@splash`, `@admin`.
+Path aliases (vite + tsconfig): `@core`, `@admin`.
 
 ---
 

@@ -6,7 +6,6 @@
     "skipLibCheck": true,
     "paths": {
       "@core/*": ["./src/core/*"],
-      "@splash/*": ["./src/apps/splash/*"],
       "@admin/*": ["./src/apps/admin/*"]
     },
 

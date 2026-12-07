@@ -2,7 +2,7 @@ bin/
 .zed/
 .vscode/
 dist/
-.DS_Store 
+.DS_Store
 backend/data/
 backend/cmd/assets/
 backend/.env
@@ -17,3 +17,4 @@ backend/tmp
 *.log
 infra/.certs/
 docker-compose.override.yaml
+*.test
